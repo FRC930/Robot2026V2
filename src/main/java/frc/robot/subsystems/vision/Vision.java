@@ -101,7 +101,7 @@ public class Vision extends SubsystemBase {
           rejectPose =
               rejectPose(observation)
                   || observation.tagCount() == 0 // Must have at least one tag
-                  || (observation.tagCount() == 1)
+                  || (observation.tagCount() == 1) // Single Tags are unreliable even with Photon Vision
                   // && observation.ambiguity() > maxAmbiguity) // Cannot be high ambiguity
                   || Math.abs(observation.pose().getZ())
                       > maxZError // Must have realistic Z coordinate

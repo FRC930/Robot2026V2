@@ -20,6 +20,9 @@ import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.SignalLogger;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
@@ -78,7 +81,7 @@ import frc.robot.subsystems.shooter.ShooterIOTalonFX;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.vision.AprilTagVision;
 import frc.robot.subsystems.vision.VisionIO;
-import frc.robot.subsystems.vision.VisionIOLimelight;
+import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.AllEvents;
 import frc.robot.util.GoalBehavior;
@@ -198,9 +201,23 @@ public class RobotContainer {
             new AprilTagVision(
                 drive::setPose,
                 drive::addVisionMeasurementAutoAlign,
-                new VisionIOLimelight(backCamera, drive::getRotation),
-                new VisionIOLimelight(rightCamera, drive::getRotation),
-                new VisionIOLimelight(leftCamera, drive::getRotation));
+                // new VisionIOLimelight(backCamera, drive::getRotation),
+                // new VisionIOLimelight(rightCamera, drive::getRotation),
+                // new VisionIOLimelight(leftCamera, drive::getRotation));
+                new VisionIOPhotonVision(
+                    "Thrifty-2.3",
+                    new Transform3d(
+                        Units.inchesToMeters(0.0),
+                        Units.inchesToMeters(-15.0),
+                        Units.inchesToMeters(38.0),
+                        new Rotation3d(0.0, -Units.degreesToRadians(0.0), 0.0))),
+                new VisionIOPhotonVision(
+                    "Thrifty-2.4",
+                    new Transform3d(
+                        Units.inchesToMeters(0.0),
+                        Units.inchesToMeters(0.0),
+                        Units.inchesToMeters(38.0),
+                        new Rotation3d(0.0, -Units.degreesToRadians(0.0), 0.0))));
 
         break;
 
